@@ -1,18 +1,42 @@
 describe('Teste de Login', () => {
 
-  const email = `teste1778195200723@serverest.dev`
+  beforeEach(function () {
 
-  it('Login com sucesso', () => {
+    cy.fixture('user').then((user) => {
+      this.user = user
+    })
 
-    cy.login(email, 'Teste123@')
+  })
+
+  it('Login com sucesso', function () {
+
+    cy.login(
+      this.user.email,
+      this.user.senha
+    )
 
     cy.url().should('include', '/home')
 
   })
 
-  it('Login com credenciais inválidas', () => {
+  it('Logout com sucesso', function () {
 
-    cy.login(email, 'SenhaInvalida123@')
+    cy.login(
+      this.user.email,
+      this.user.senha
+    )
+
+    cy.get('[data-testid="logout"]')
+      .click()
+
+    cy.url().should('include', '/login')
+
+  })
+
+
+  it('Login com credenciais inválidas', function () {
+
+    cy.login(this.user.email, 'SenhaInvalida123@')
 
     cy.contains('Email e/ou senha inválidos')
       .should('be.visible')
