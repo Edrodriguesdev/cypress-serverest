@@ -8,7 +8,7 @@ describe('Menu Administrativo', () => {
 
   })
 
-  it.onlye('Administrador acessa menu de cadastro de usuários', function () {
+  it.only('Administrador acessa menu de cadastro de usuários', function () {
 
     cy.login(
       this.admin.email,
